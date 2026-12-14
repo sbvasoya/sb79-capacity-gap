@@ -158,6 +158,10 @@ def build_parcels_tod(raw_path=RAW_DATA_PATH, proc_path=PROC_DATA_PATH, save=Tru
     parcels_tod = join_epc(parcels_tod, epc_data)
     parcels_tod = add_features(parcels_tod)
 
+    zoning = clean_zoning(load_zoning(raw_path))            # current zoning (MTC pre-release)
+    parcels_tod = join_zoning(parcels_tod, zoning)
+    parcels_tod = drop_industrial_zoning(parcels_tod)
+
     if save:
         parcels_tod.to_parquet(proc_path / "parcels_tod_clean.parquet")
         print("saved to " + str(proc_path))
@@ -166,6 +170,104 @@ def build_parcels_tod(raw_path=RAW_DATA_PATH, proc_path=PROC_DATA_PATH, save=Tru
 
 def load_processed(proc_path=PROC_DATA_PATH):
     return gpd.read_parquet(Path(proc_path) / "parcels_tod_clean.parquet")
+
+
+# ---------------------------------------------------------------------------
+# Current zoning (pre-release Alameda County zoning from MTC).
+# Used to compare SB 79's density to what each parcel's zoning already allows.
+# ---------------------------------------------------------------------------
+
+ZONING_FILE = "alameda_zoning_prerelease.geojson"
+ZONING_COLS = ["municipality_name", "zoning", "zoning_type", "max_density_du_per_acre", "standards_source"]
+
+# the zoning file uses two placeholder values instead of NaN (see file metadata)
+REFER_TO_CODE = -5555   # standard exists but was not recorded ("refer to code")
+NOT_REGULATED = -9999   # recorded as "not regulated"
+ZONING_STATUS_ORDER = ["valid", "refer_to_code", "not_regulated", "no_zone"]
+
+
+def missing_report(df, name, sentinels=None):
+    # Count NaNs in every column (except geometry). For the zoning file, also count
+    # its placeholder codes, e.g. sentinels={"refer_to_code": -5555, "not_regulated": -9999}
+    sentinels = sentinels or {}
+    report = pd.DataFrame({"n_null": df.drop(columns="geometry", errors="ignore").isna().sum()})
+    for label, code in sentinels.items():
+        report["n_" + label] = [int((df[col] == code).sum()) if pd.api.types.is_numeric_dtype(df[col]) else 0
+                                for col in report.index]
+    report["pct_missing"] = (report.sum(axis=1) / len(df) * 100).round(1)
+    print("Missing values in " + name + " (" + str(len(df)) + " rows)")
+    return report
+
+
+ZONING_SENTINELS = {"refer_to_code": REFER_TO_CODE, "not_regulated": NOT_REGULATED}
+
+
+def load_zoning(raw_path=RAW_DATA_PATH):
+    zoning = gpd.read_file(Path(raw_path) / ZONING_FILE)
+    zoning = zoning[ZONING_COLS + ["geometry"]].to_crs(CRS)  # file is in 4326, match our parcels (3310)
+    return zoning
+
+
+def clean_zoning(zoning):
+    zoning = zoning.copy()
+    print("zoning polygons:", len(zoning),
+          "| null geometry:", zoning.geometry.isna().sum(),
+          "| invalid geometry:", (~zoning.geometry.is_valid).sum())
+
+    # keep the placeholder codes as a status instead of guessing a number for them
+    density = zoning["max_density_du_per_acre"]
+    zoning["zoning_status"] = np.select([density >= 0, density == REFER_TO_CODE, density == NOT_REGULATED],
+                                        ["valid", "refer_to_code", "not_regulated"], default="no_zone")
+    zoning["existing_du_per_acre"] = density.where(zoning["zoning_status"] == "valid")  # NaN if unknown
+    print(zoning["zoning_status"].value_counts().to_dict())
+    return zoning
+
+
+def join_zoning(parcels_tod, zoning):
+    # SPATIAL JOIN 3: TOD PARCELS + CURRENT ZONING
+    # same representative-point method as the TOD and EPC joins
+    parcels_tod = parcels_tod.copy()
+    cols = ZONING_COLS + ["zoning_status", "existing_du_per_acre"]
+    reps = points_within(parcels_tod, zoning, cols, how="left")
+    reps = reps[~reps.index.duplicated()]  # zoning polygons don't overlap, but just in case
+
+    for col in ZONING_COLS:
+        parcels_tod["zn_" + col] = reps[col]
+    parcels_tod["zoning_status"] = pd.Categorical(reps["zoning_status"].fillna("no_zone"),
+                                                  categories=ZONING_STATUS_ORDER)
+    parcels_tod["existing_du_per_acre"] = reps["existing_du_per_acre"]
+
+    matched = parcels_tod["zn_zoning"].notna().sum()
+    print("zoning join: " + str(matched) + " of " + str(len(parcels_tod)) + " parcels matched a zoning polygon")
+    return parcels_tod
+
+
+def drop_industrial_zoning(parcels_tod):
+    # SB 79 only applies to sites zoned residential, mixed-use or commercial,
+    # so parcels in industrial zoning districts can't use it
+    keep = parcels_tod["zn_zoning_type"] != "Industrial"
+    print("industrial-zoned parcels dropped:", (~keep).sum(),
+          "(" + str(len(parcels_tod)) + " -> " + str(keep.sum()) + ")")
+    return parcels_tod[keep].copy()
+
+
+def add_uplift(parcels_tod):
+    # needs the zoning columns from join_zoning (already in parcels_tod_clean.parquet)
+    parcels_tod = parcels_tod.copy()
+
+    # what current zoning allows (only where we actually know the max density)
+    parcels_tod["existing_units"] = np.floor(parcels_tod["acres"] * parcels_tod["existing_du_per_acre"])
+
+    # net new capacity = only the density SB 79 adds on top of current zoning
+    # (if current zoning already allows more than SB 79, SB 79 adds nothing)
+    uplift = (parcels_tod["du_per_acre"] - parcels_tod["existing_du_per_acre"]).clip(lower=0)
+    parcels_tod["net_units"] = np.floor(parcels_tod["acres"] * uplift)  # NaN where density unknown
+
+    # bounds for parcels with unknown density
+    parcels_tod["net_units_lo"] = parcels_tod["net_units"].fillna(0)                         # assume SB 79 adds nothing
+    parcels_tod["net_units_hi"] = parcels_tod["net_units"].fillna(parcels_tod["max_units"])  # assume SB 79 adds everything
+    parcels_tod["soft_net_units"] = parcels_tod["net_units"].where(parcels_tod["soft_site"], 0)
+    return parcels_tod
 
 
 if __name__ == "__main__":

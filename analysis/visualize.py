@@ -101,3 +101,79 @@ def plot_density_map(parcels_tod, epc_data, tod_data, name="berkeley_sb79_map_up
     ax.set_title("SB 79 allowed density, Alameda County TOD parcels\n(hatched areas = Equity Priority Communities)\nWe observe the variation and overlap between TOD parcels and EPCs.")
     save_fig(ax, name, subdir="maps")
     return ax
+
+
+# ---------------------------------------------------------------------------
+# Charts for the current-zoning comparison (notebooks/03_zoning_uplift.ipynb)
+# ---------------------------------------------------------------------------
+
+STATUS_LABELS = {"valid": "max density recorded", "refer_to_code": "\"refer to code\" (-5555)",
+                 "not_regulated": "\"not regulated\" (-9999)", "no_zone": "no zoning polygon"}
+STATUS_COLORS = {"valid": "#257de0", "refer_to_code": "#f47230",
+                 "not_regulated": "#00b894", "no_zone": "#9c9c9c"}
+FUNNEL_COLORS = ["#84b9f3", "#257de0", "#0f4a96"]  # light -> dark blue, one per stage
+
+
+def add_source(ax, text, y=-0.02):
+    ax.figure.text(0.01, y, "Source: " + text, fontsize=7, color="#666666", ha="left", va="top")
+
+
+def plot_zoning_coverage(parcels_zoning, by="parcels", name="chart5_zoning_coverage"):
+    # 100% stacked bar: how often the zoning file has a usable max density, by EPC level
+    if by == "parcels":
+        counts = parcels_zoning.groupby(["epc_class", "zoning_status"], observed=False).size()
+    else:
+        counts = parcels_zoning.groupby(["epc_class", "zoning_status"], observed=False)[by].sum()
+    share = row_share(counts.unstack())
+    share = share[share.index.isin(parcels_zoning["epc_class"].unique())]
+
+    fig, ax = plt.subplots(figsize=(9, 3.8))
+    left = np.zeros(len(share))
+    for status in share.columns:
+        vals = share[status].values
+        ax.barh(share.index.astype(str), vals, left=left, color=STATUS_COLORS[status],
+                edgecolor="white", linewidth=2, label=STATUS_LABELS[status])
+        for i, v in enumerate(vals):
+            if v >= 6:
+                ax.text(left[i] + v / 2, i, "{:.0f}%".format(v), ha="center", va="center",
+                        fontsize=8, color="white")
+        left += vals
+    ax.invert_yaxis()  # Not EPC on top
+    ax.set_xlim(0, 100)
+    unit = "TOD parcels" if by == "parcels" else "SB 79 allowed units"
+    ax.set(title="Is current max density recorded? Share of " + unit + " by EPC level",
+           xlabel="% of " + unit, ylabel="EPC level")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=4, fontsize=8, frameon=False)
+    add_source(ax, "MTC pre-release Alameda zoning (2026); MTC SB 79 TOD zones; MTC EPCs (ACS 2018-2022); Alameda County parcels.",
+               y=-0.15)  # below the legend
+    save_fig(ax, name)
+    return ax
+
+
+def plot_capacity_funnel(parcels_zoning, name="chart6_capacity_funnel"):
+    # gross SB 79 capacity -> capacity SB 79 adds over current zoning -> that added capacity on soft sites
+    known = parcels_zoning[parcels_zoning["zoning_status"] == "valid"]
+    g = known.groupby("epc_class", observed=True)[["max_units", "net_units", "soft_net_units"]].sum()
+    stages = {"max_units": "SB 79 allowed (gross)",
+              "net_units": "added beyond current zoning (net)",
+              "soft_net_units": "net, on soft sites"}
+
+    fig, ax = plt.subplots(figsize=(9, 4.5))
+    y = np.arange(len(g))
+    h = 0.26
+    for k, (col, label) in enumerate(stages.items()):
+        ax.barh(y + (k - 1) * h, g[col], height=h, color=FUNNEL_COLORS[k], edgecolor="white",
+                linewidth=1, label=label)
+        for yi, v in zip(y + (k - 1) * h, g[col]):
+            ax.text(v + g["max_units"].max() * 0.01, yi, "{:,.0f}".format(v), va="center", fontsize=7)
+    ax.set_yticks(y, g.index.astype(str))
+    ax.invert_yaxis()
+    ax.set_xlim(0, g["max_units"].max() * 1.15)
+    ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: "{:,.0f}".format(x)))
+    ax.set(title="From allowed to added to likely: SB 79 capacity by EPC level\n"
+                 "(parcels with a recorded max density only, n = {:,})".format(len(known)),
+           xlabel="housing units", ylabel="EPC level")
+    ax.legend(loc="lower right", fontsize=8)
+    add_source(ax, "MTC pre-release Alameda zoning (2026); MTC SB 79 TOD zones; MTC EPCs; Alameda County assessor parcels.")
+    save_fig(ax, name)
+    return ax
