@@ -3,6 +3,8 @@
 **CYPLAN 101, Group 27, MTC Project 3**<br>
 Rohan Kosalge, Abhishek Dandekar, Bhairavi Senthilkumar, Suhani Vasoya
 
+**Website:** https://sbvasoya.github.io/sb79-capacity-gap/ (GitHub Pages, served from `index.html` at the repo root)
+
 ## Research question
 Within SB 79 Transit-Oriented Development (TOD) zones in Alameda County, how much legal housing capacity does SB 79 create? How is that capacity distributed across transit tiers and MTC Equity Priority Communities (EPCs)? And what share of it sits on parcels with characteristics associated with near-term redevelopment (soft-site capacity), indicating where realistic yield is likely to concentrate?
 
@@ -79,6 +81,8 @@ notebooks/             # 01_data_cleaning.ipynb → 02_eda.ipynb → 03_zoning_u
 visualizations/charts/ # EDA charts
 visualizations/maps/   # county-wide map
 Group_27_midterm.pdf   # midterm report
+index.html             # project website (GitHub Pages)
+site/                  # website styles and script
 ```
 
 ## How to run

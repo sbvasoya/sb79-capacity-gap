@@ -43,9 +43,11 @@ def plot_units_by_zone(parcels_tod, name="chart1_units_by_zone"):
         parcels_tod
         .groupby("zone_label")["max_units"]
         .sum()
-        .reindex(ZONE_ORDER).plot.bar(rot=45)
+        .reindex(ZONE_ORDER[::-1]).plot.barh()   # horizontal, so labels don't need rotating
     )
-    ax.set(title="Allowed housing units by SB 79 zone", xlabel="TOD zone", ylabel="allowed units")
+    ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: "{:,.0f}".format(x)))
+    ax.set(title="Allowed housing units by SB 79 zone", xlabel="allowed units", ylabel="TOD zone")
+    add_source(ax, "MTC SB 79 TOD zones; MTC EPCs (ACS 2018-2022); Alameda County parcels; MTC pre-release zoning (2026).")
     save_fig(ax, name)
     return ax
 
@@ -53,12 +55,14 @@ def plot_units_by_zone(parcels_tod, name="chart1_units_by_zone"):
 def plot_heatmap(grid, title, cbar_label, name, fmt="{:,.0f}"):
     fig, ax = plt.subplots(figsize=(9, 4))
     im = ax.imshow(grid, cmap="Blues")
-    ax.set_xticks(range(len(grid.columns)), grid.columns, rotation=45, ha="right")
+    ax.set_xticks(range(len(grid.columns)), [c.replace(" - ", "\n") for c in grid.columns])  # "Tier 1\nHalf Mile"
     ax.set_yticks(range(len(grid.index)), grid.index)
     for (i, j), v in np.ndenumerate(grid.values):
         ax.text(j, i, fmt.format(v), ha="center", va="center", fontsize=8)
     fig.colorbar(im, label=cbar_label)
     ax.set(title=title, xlabel="TOD zone", ylabel="EPC level")
+    add_source(ax, "MTC SB 79 TOD zones; MTC EPCs (ACS 2018-2022); Alameda County parcels; MTC pre-release zoning (2026).",
+               y=-0.08)  # below the two-line tick labels
     save_fig(ax, name)
     return ax
 
@@ -72,8 +76,10 @@ def plot_allowed_vs_soft(parcels_tod, name="chart4_allowed_vs_soft"):
     ax.scatter(g["max_units"], y, label="allowed", zorder=3)
     ax.scatter(g["soft_units"], y, label="on soft sites", zorder=3)
     ax.legend()
+    ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: "{:,.0f}".format(x)))
     ax.set(title="Gap between allowed and likely-to-redevelop capacity",
            xlabel="housing units", ylabel="EPC level")
+    add_source(ax, "MTC SB 79 TOD zones; MTC EPCs (ACS 2018-2022); Alameda County parcels; MTC pre-release zoning (2026).")
     save_fig(ax, name)
     return ax
 
@@ -98,7 +104,10 @@ def plot_density_map(parcels_tod, epc_data, tod_data, name="berkeley_sb79_map_up
         import contextily as cx
         cx.add_basemap(ax, source=cx.providers.Esri.WorldGrayCanvas)
     ax.set_axis_off()
-    ax.set_title("SB 79 allowed density, Alameda County TOD parcels\n(hatched areas = Equity Priority Communities)\nWe observe the variation and overlap between TOD parcels and EPCs.")
+    ax.set_title("SB 79 allowed density, Alameda County TOD parcels\n(hatched areas = Equity Priority Communities)")
+    # legend classes are the six SB 79 density standards (set by law), not a statistical classification
+    ax.text(0, -0.01, "Source: MTC SB 79 TOD zones; MTC EPCs (ACS 2018-2022); Alameda County parcels. Basemap: Esri World Gray Canvas.",
+            transform=ax.transAxes, fontsize=8, color="#666666", va="top")
     save_fig(ax, name, subdir="maps")
     return ax
 
