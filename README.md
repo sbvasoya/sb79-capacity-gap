@@ -86,8 +86,8 @@ site/                  # website styles and script
 ```
 
 ## How to run
-1. Clone with Git LFS (see above) and install dependencies: `pip install -r requirements.txt`
+1. Clone with Git LFS (see above) and install dependencies (tested on Python 3.9): `pip install -r requirements.txt`
 2. Regenerate `data/processed/` from `data/raw/` by running `python analysis/data_processing.py` from the project root.
 3. Run `notebooks/01_data_cleaning.ipynb`, then `notebooks/02_eda.ipynb`, then `notebooks/03_zoning_uplift.ipynb`, from inside `notebooks/`. All three import their functions from `analysis/`.
 
-Loading the full parcel file takes a few minutes. To skip it, start from `data/processed/parcels_tod.parquet`.
+Loading the full parcel file takes about a minute. To skip it, start from `data/processed/parcels_tod.parquet`.

@@ -77,7 +77,7 @@ def plot_allowed_vs_soft(parcels_tod, name="chart4_allowed_vs_soft"):
     ax.scatter(g["soft_units"], y, label="on soft sites", zorder=3)
     ax.legend()
     ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: "{:,.0f}".format(x)))
-    ax.set(title="Gap between allowed and likely-to-redevelop capacity",
+    ax.set(title="Allowed capacity vs. capacity on soft sites",
            xlabel="housing units", ylabel="EPC level")
     add_source(ax, "MTC SB 79 TOD zones; MTC EPCs (ACS 2018-2022); Alameda County parcels; MTC pre-release zoning (2026).")
     save_fig(ax, name)
@@ -179,7 +179,7 @@ def plot_capacity_funnel(parcels_zoning, name="chart6_capacity_funnel"):
     ax.invert_yaxis()
     ax.set_xlim(0, g["max_units"].max() * 1.15)
     ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: "{:,.0f}".format(x)))
-    ax.set(title="From allowed to added to likely: SB 79 capacity by EPC level\n"
+    ax.set(title="Allowed, added and on soft sites: SB 79 capacity by EPC level\n"
                  "(parcels with a recorded max density only, n = {:,})".format(len(known)),
            xlabel="housing units", ylabel="EPC level")
     ax.legend(loc="lower right", fontsize=8)

@@ -49,27 +49,27 @@
   <main>
 
     <div class="glance" aria-label="Key numbers">
-      <div><b>673,290</b><p>homes allowed near transit</p></div>
-      <div><b>48%</b><p>of that is actually new</p></div>
-      <div><b>126,886</b><p>new homes where zoning is known</p></div>
-      <div><b>6.6%</b><p>of those are on soft sites</p></div>
+      <div><b>673,290</b><p>units of capacity</p></div>
+      <div><b>48%</b><p>new, where zoning is known</p></div>
+      <div><b>126,886</b><p>new units</p></div>
+      <div><b>6.6%</b><p>of new units on soft sites</p></div>
     </div>
 
     <section id="intro">
       <h2><span class="num">01</span>Introduction</h2>
-      <p>SB 79, signed in 2025, makes California cities allow apartments at set minimum densities near major rail and bus rapid transit stops<sup><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup>. But a higher limit doesn't build anything by itself. New homes appear where the law allows more than current zoning already does, and where owners have a reason to redevelop.</p>
+      <p>SB 79, signed in 2025, requires cities in California's large transit counties to allow housing at state-set densities near rail and bus rapid transit stops<sup><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup>. But a higher limit doesn't build anything by itself. It only adds capacity beyond current zoning, and that capacity becomes homes only where owners have a reason to redevelop.</p>
       <p>This matters for renters near transit and for residents of MTC's Equity Priority Communities (EPCs), who could gain access but also face displacement. We wrote this for MTC and city planners deciding where SB 79 needs follow-up policy.</p>
       <div class="rq">
         Within SB 79 transit-oriented development (TOD) zones in Alameda County, how much legal housing capacity does SB 79 create? How is it split across transit tiers and EPCs? And how much of it sits on soft sites, where redevelopment is more likely soon?
-        <small>We study private parcels that fit at least five homes, using 2026 assessor and zoning data and 2018&ndash;2022 EPCs.</small>
+        <small>We study taxable, non-institutional parcels that fit at least five units, using 2026 assessor and zoning data and 2018&ndash;2022 EPCs.</small>
       </div>
-      <p class="takeaway"><strong>In short,</strong> SB 79's headline number overstates its effect. Only about half of its capacity is new, and very little of that is on land likely to redevelop, especially in the highest-need EPCs.</p>
-      <p>These shares come from grouping parcels by the law's rings and by EPC tracts. Block groups or station areas could change them (the modifiable areal unit problem<sup><a href="#ref-9">9</a></sup>).</p>
+      <p class="takeaway"><strong>In short,</strong> SB 79's headline number overstates its effect. Where we know current zoning, only about half of its capacity is new, and little of that is on soft sites, especially in the Higher and Highest EPCs.</p>
+      <p>Our shares come from grouping parcels by the law's rings and EPC tracts, and other groupings could change them (the modifiable areal unit problem<sup><a href="#ref-9">9</a></sup>).</p>
     </section>
 
     <section id="data">
       <h2><span class="num">02</span>Data and cleaning</h2>
-      <p>We use MTC's SB 79 TOD zones<sup><a href="#ref-3">3</a></sup>, Alameda County parcels<sup><a href="#ref-5">5</a></sup>, MTC's EPC tracts<sup><a href="#ref-4">4</a></sup> and a pre-release zoning layer from MTC<sup><a href="#ref-7">7</a></sup>. Table 1 shows what each cleaning step removed and why. We also cut the EPC layer to Alameda and Santa Clara (353 to 170 tracts).</p>
+      <p>We use MTC's SB 79 TOD zones<sup><a href="#ref-3">3</a></sup>, Alameda County parcels<sup><a href="#ref-5">5</a></sup>, MTC's EPC tracts<sup><a href="#ref-4">4</a></sup> and a pre-release zoning layer from MTC<sup><a href="#ref-7">7</a></sup>. Table 1 shows what each cleaning step removed and why. We also cut EPCs to Alameda and Santa Clara (353 to 170 tracts) and kept Planned and Special districts, assuming most allow housing.</p>
 
       <div class="ledger-wrap">
         <table class="ledger">
@@ -80,8 +80,8 @@
             <tr><td>Remove duplicate shapes</td><td class="n">54,756</td><td>Stacked condo records</td></tr>
             <tr><td>Remove parcels with no assessed value</td><td class="n">50,157</td><td>Exempt, public or common-area land</td></tr>
             <tr><td>Remove ineligible use codes<sup><a href="#ref-6">6</a></sup></td><td class="n">47,512</td><td>Industrial, institutional, condos, deed-restricted housing</td></tr>
-            <tr><td>Keep parcels centered in a TOD zone</td><td class="n">46,214</td><td>One zone per parcel (join 1)</td></tr>
-            <tr><td>Remove parcels allowed under 5 homes</td><td class="n">43,130</td><td>Too small for an SB 79 project</td></tr>
+            <tr><td>Keep parcels whose representative point is in a TOD zone</td><td class="n">46,214</td><td>One zone per parcel (join 1)</td></tr>
+            <tr><td>Remove parcels allowed under 5 units</td><td class="n">43,130</td><td>Too small for an SB 79 project</td></tr>
             <tr><td>Remove industrial zoning</td><td class="n">42,999</td><td>SB 79 only covers residential, mixed-use and commercial zones<sup><a href="#ref-2">2</a></sup></td></tr>
           </tbody>
         </table>
@@ -89,22 +89,22 @@
 
       <figure class="plate">
         <span class="plate-tag">PLATE 1</span>
-        <img src="visualizations/maps/berkeley_sb79_map_updated.png" alt="Map of Alameda County showing TOD parcels as rings around transit stops, colored from light yellow (80 homes per acre) to dark red (160), with Equity Priority Community tracts hatched along the Oakland to Hayward corridor." loading="lazy">
+        <img src="visualizations/maps/berkeley_sb79_map_updated.png" alt="Map of Alameda County showing TOD parcels as rings around transit stops, colored from light yellow (80 units per acre) to dark red (160), with Equity Priority Community tracts hatched along the Oakland to Hayward corridor." loading="lazy">
         <figcaption>
           <p>TOD parcels shaded by SB 79 density, with EPC tracts hatched.</p>
-          <p class="why">It shows where the later numbers come from. The colors are the law's six density standards, so no classification scheme was needed.</p>
+          <p class="why">It shows where the later numbers come from. The colors are the law's five density values, so no classification scheme was needed.</p>
         </figcaption>
       </figure>
 
       <h3><span class="sub">2.1</span>Missing data</h3>
-      <p>We checked each file for missing values as it loaded (notebook 01). The parcel, TOD and EPC files have no nulls, but two problems were hiding. About 3,300 parcels have a code instead of a year for their last recorded document, which undercounts recent activity. And 80% of zoning districts use a placeholder (&minus;5555 or &minus;9999) instead of a maximum density. We kept those as a status rather than guess.</p>
+      <p>Checking each file as it loaded (notebook 01), we found no nulls in the parcel, TOD or EPC files, but two hidden problems. About 3,300 parcels have a code or blank instead of a year for their last recorded document, which undercounts recent activity. And 80% of zoning polygons use a placeholder (&minus;5555 or &minus;9999) instead of a maximum density, which we kept as a status rather than guess.</p>
 
       <figure class="plate narrow">
         <span class="plate-tag">PLATE 2</span>
         <img src="visualizations/charts/chart5_zoning_coverage.png" alt="Horizontal stacked bars by EPC level. A density is recorded for 53% of non-EPC parcels, 61% High, 50% Higher and 42% Highest; 'not regulated' covers 23% of non-EPC parcels and 56% of Highest EPC parcels." loading="lazy">
         <figcaption>
           <p>Share of TOD parcels in each EPC level with a recorded maximum density.</p>
-          <p class="why">Net numbers can only use the blue share. "Not regulated" covers 56% of parcels in the Highest EPCs but 23% outside EPCs, and Hayward, Dublin and Pleasanton have no recorded densities.</p>
+          <p class="why">Net numbers only use the blue share, and the gaps aren't random: "not regulated" covers 56% of Highest EPC parcels but 23% outside EPCs.</p>
         </figcaption>
       </figure>
 
@@ -115,7 +115,7 @@
         <li><b>Type 2</b><span>We only found the bad document years because we went looking.</span></li>
         <li><b>Type 3</b><span>Dropping zero-value parcels may also drop public land near stations.</span></li>
         <li><b>Type 5</b><span>Without counts of existing homes, gross capacity overstates what's new.</span></li>
-        <li><b>Type 8</b><span>"Not regulated" can mean the General Plan sets density, as in Hayward.</span></li>
+        <li><b>Type 8</b><span>Placeholders can hide real limits, as in Hayward, where the General Plan sets density.</span></li>
         <li><b>Type 10</b><span>Proposition 13 skews assessed values, and with them the soft-site ratio.</span></li>
       </ul>
     </section>
@@ -126,8 +126,8 @@
       <ol class="steps">
         <li>Load the data and project it to EPSG:3310 (<code>load_raw</code>, <code>load_zoning</code>).</li>
         <li>Clean it as in Table 1 (<code>clean_parcels</code>, <code>filter_epc</code>, <code>clean_zoning</code>).</li>
-        <li>Join parcels to TOD zones. Gross capacity is acres times the SB 79 density, which runs from 80 to 160 homes per acre depending on tier and distance (<code>join_tod</code>).</li>
-        <li>Join to EPCs and flag soft sites, where buildings are worth under half the land (<code>join_epc</code>, <code>add_features</code>).</li>
+        <li>Join parcels to TOD zones. Gross capacity is acres times the SB 79 density, 80 to 160 units per acre by tier and distance (<code>join_tod</code>).</li>
+        <li>Join to EPCs and flag soft sites, where assessed building value is under half the assessed land value (<code>join_epc</code>, <code>add_features</code>).</li>
         <li>Join to current zoning and drop industrial districts (<code>join_zoning</code>, <code>drop_industrial_zoning</code>).</li>
         <li>Compute net capacity (<code>add_uplift</code>).</li>
       </ol>
@@ -138,27 +138,27 @@
           <thead><tr><th>Join</th><th>Type</th><th class="n">Matched</th></tr></thead>
           <tbody>
             <tr><td>Parcels to TOD zones</td><td>inner</td><td class="n">46,214 of 47,512</td></tr>
-            <tr><td>Parcels to EPC tracts</td><td>left</td><td class="n">21,665 of 42,999</td></tr>
+            <tr><td>Parcels to EPC tracts</td><td>left</td><td class="n">21,705 of 43,130</td></tr>
             <tr><td>Parcels to current zoning</td><td>left</td><td class="n">43,126 of 43,130</td></tr>
           </tbody>
         </table>
       </div>
 
-      <p>A representative point always falls inside its parcel, so each parcel gets one zone, tract and zoning district. Splitting parcels by area was an option, but projects get built on whole parcels. EPSG:3310 (California Albers) preserves area, which matters because capacity is acres times density. Our prototype used UTM 10N (EPSG:26910), which preserves shape instead.</p>
-      <p>Net capacity is acres times max(0, SB 79 density minus current density). Where current density is unknown, we give a range from zero to full gross capacity. As checks, the script and notebook 01 produce identical files, Berkeley's R-2A parcels show the 70 homes per acre in the city code, and the 1,446 parcels already zoned above SB 79 get zero net capacity.</p>
+      <p>A representative point always falls inside its parcel, so each parcel gets at most one zone, tract and zoning district. Splitting parcels by area was an option, but projects get built on whole parcels. EPSG:3310 (California Albers) preserves area, which matters because capacity is acres times density. Our prototype used UTM 10N (EPSG:26910), which preserves shape instead.</p>
+      <p>Net capacity is acres times max(0, SB 79 density minus current density). Where current density is unknown, we give a range from zero to full gross capacity. As checks, script and notebook outputs matched, Berkeley's R-2A parcels show the city code's 70 units per acre, and the 1,446 parcels already zoned at or above SB 79 get zero net capacity.</p>
     </section>
 
     <section id="results">
       <h2><span class="num">04</span>Results</h2>
 
       <h3><span class="sub">4.1</span>Most capacity is half a mile out</h3>
-      <p>SB 79 allows 673,290 homes on 42,999 parcels. About 65% are in the half-mile rings and under 2% within 200&nbsp;ft of a stop (Plate 3), mostly because the outer rings cover more land.</p>
+      <p>SB 79 allows 673,290 units on 42,999 parcels. About 65% are in the half-mile rings and under 2% within 200&nbsp;ft of a stop (Plate 3), mostly because the outer rings cover more land.</p>
 
       <figure class="plate narrow">
         <span class="plate-tag">PLATE 3</span>
         <img src="visualizations/charts/chart1_units_by_zone.png" alt="Horizontal bar chart. Tier 1 half-mile rings hold about 332,000 allowed units, far more than any other zone; 200-foot zones hold under 9,000 each." loading="lazy">
         <figcaption>
-          <p>Allowed homes by tier and distance band.</p>
+          <p>Allowed units by tier and distance band.</p>
           <p class="why">Bars make the six totals easy to compare.</p>
         </figcaption>
       </figure>
@@ -175,27 +175,27 @@
         </div>
       </figure>
 
-      <h3><span class="sub">4.2</span>In EPCs, buses do most of the work</h3>
-      <p>Outside EPCs, two-thirds of capacity is in Tier 1 half-mile rings around BART (Plate 4). In the Higher and Highest EPCs most of it comes from Tier 2 stops (76% and 64%), so bus and light rail lines unlock the housing there.</p>
+      <h3><span class="sub">4.2</span>Higher-need EPCs rely on bus rapid transit</h3>
+      <p>Outside EPCs, two-thirds of capacity is in Tier 1 half-mile rings, mostly around BART (Plate 4). In the Higher and Highest EPCs, most is near Tier 2 stops (76% and 64%), mainly along AC Transit's Tempo bus rapid transit line.</p>
 
       <figure class="plate">
         <span class="plate-tag">PLATE 4</span>
         <img src="visualizations/charts/chart3_heatmap_share.png" alt="Heatmap with EPC levels as rows and six TOD zones as columns. Non-EPC capacity is concentrated in Tier 1 half-mile rings (66%); Higher and Highest EPC capacity is concentrated in Tier 2 rings." loading="lazy">
         <figcaption>
-          <p>Each EPC level's allowed homes by tier and band, with rows adding to 100%.</p>
+          <p>Each EPC level's allowed units by tier and band, with rows adding to 100%.</p>
           <p class="why">Shares let us compare EPC levels of very different sizes.</p>
         </figcaption>
       </figure>
 
-      <h3><span class="sub">4.3</span>Little of it is likely to redevelop soon</h3>
-      <p>Only 12% of allowed homes are on soft sites (Plate 5). It's about 14% outside EPCs and in High EPCs, but 7% and 8% in Higher and Highest.</p>
+      <h3><span class="sub">4.3</span>Little of it is on soft sites</h3>
+      <p>Only 12% of allowed units are on soft sites (Plate 5), our indicator of likely redevelopment. It's about 14% outside EPCs and in High EPCs, but 7% and 8% in Higher and Highest.</p>
 
       <figure class="plate narrow">
         <span class="plate-tag">PLATE 5</span>
         <img src="visualizations/charts/chart4_allowed_vs_soft.png" alt="Dumbbell chart by EPC level. Outside EPCs about 411,000 units are allowed and about 56,000 sit on soft sites; the gap is proportionally wider in Higher and Highest EPCs." loading="lazy">
         <figcaption>
-          <p>Allowed homes versus homes on soft sites, by EPC level.</p>
-          <p class="why">Each line shows the gap between allowed and likely for one group.</p>
+          <p>Allowed units versus units on soft sites, by EPC level.</p>
+          <p class="why">Each line shows one group's gap between allowed and soft-site units.</p>
         </figcaption>
       </figure>
 
@@ -212,47 +212,48 @@
       </figure>
 
       <h3><span class="sub">4.4</span>What SB 79 actually adds</h3>
-      <p>Plate 6 covers the 22,577 parcels where we know current zoning. SB 79 allows 265,127 homes there, but about half are already allowed, so 126,886 (48%) are new. Zoning is tighter in EPCs today (median 29 homes per acre in Higher and Highest EPCs, versus 43.6 elsewhere), so slightly more of SB 79's capacity is new there. Countywide, net capacity lies between 126,886 and 535,049 homes.</p>
-      <p>What surprised us most was how little new capacity is on soft sites: 6.6% overall, and just 165 homes (2%) in the Highest EPCs. SB 79 gives EPCs relatively more room to build, but that room is the least likely to be used soon.</p>
+      <p>Plate 6 covers the 22,577 parcels where we know current zoning. SB 79 allows 265,127 units there, but about half are already allowed, so 126,886 (48%) are new. Zoning is tighter in EPCs today (median 29 units per acre in Higher and Highest EPCs, versus 43.6 elsewhere), and a slightly larger share of capacity is new in EPCs (51% versus 45%). Across all parcels, net capacity is 126,886 to 535,049 units.</p>
+      <p>What surprised us most was how little new capacity is on soft sites: 6.6% overall, and just 165 units (2%) in the Highest EPCs. Higher and Highest EPCs gain relatively more room, but less of it is on soft sites.</p>
 
       <figure class="plate narrow">
         <span class="plate-tag">PLATE 6</span>
         <img src="visualizations/charts/chart6_capacity_funnel.png" alt="Grouped horizontal bars by EPC level for parcels with recorded zoning: gross allowed units, net units added beyond current zoning (about half of gross), and net units on soft sites (a small fraction; 165 in Highest EPCs)." loading="lazy">
         <figcaption>
-          <p>Gross, net and soft-site net homes by EPC level, for parcels with known zoning.</p>
-          <p class="why">One chart that answers all three parts of our question.</p>
+          <p>Gross, net and soft-site net units by EPC level, for parcels with known zoning.</p>
+          <p class="why">It brings the net and soft-site results together by EPC level.</p>
         </figcaption>
       </figure>
 
-      <p>These are tract-level patterns. An EPC label describes a whole tract, not who lives on a given parcel or who would move into new housing<sup><a href="#ref-10">10</a></sup>.</p>
-      <p>For MTC, this points to tracking net capacity, filling the zoning gaps in Hayward, Fremont, Union City and Dublin, and helping make high-need EPC sites feasible.</p>
+      <p>These are tract-level patterns. An EPC label describes a tract, not who lives on a parcel or would move into new housing<sup><a href="#ref-10">10</a></sup>.</p>
+      <p>For MTC, this points to tracking net capacity and filling the zoning gaps, which are largest in Oakland, San Leandro, Hayward and Fremont.</p>
     </section>
 
     <section id="limits">
       <h2><span class="num">05</span>Limitations and future work</h2>
-      <p>We only model density, leaving out height, parking, site exemptions, local alternative plans and feasibility, and we can't subtract existing homes. Net results cover about half the parcels. Next we'd test other soft-site thresholds, summarize by station, add state permit data, and rerun once MTC finishes the zoning layer.</p>
+      <p>We only model density, leaving out height, parking, site exemptions, local alternative plans and feasibility, and we can't subtract existing homes. Net results cover 52% of parcels but only 39% of capacity, and many of the recorded densities are drafted values MTC hasn't approved yet. Next we'd test other soft-site thresholds, summarize by station, and rerun on finished zoning.</p>
     </section>
 
     <section id="ai">
       <h2><span class="num">06</span>AI disclosure</h2>
       <!-- TEAM: add any earlier AI use (proposal, midterm, maps) before submitting. -->
-      <p>We used Claude (Anthropic) through Claude Code to help add the zoning data (the zoning code, Plates 2 and 6, and notebook 03), fix chart labels, and draft this site. We reviewed every line of code, reran the pipeline, and checked each number against the notebooks.</p>
+      <p>We used Claude (Anthropic) through Claude Code to help with the zoning analysis and missing-value checks, fix chart labels, and draft this site. We reviewed the code, reran the pipeline, and had a separate AI audit check each claim against the data, which led to corrections.</p>
     </section>
 
     <section id="repro">
       <h2><span class="num">07</span>Reproducibility</h2>
       <pre><code>git clone https://github.com/sbvasoya/sb79-capacity-gap.git
-cd sb79-capacity-gap && git lfs pull
+cd sb79-capacity-gap
+git lfs install && git lfs pull
 pip install -r requirements.txt
 python analysis/data_processing.py   <span class="c"># about 1 minute</span></code></pre>
-      <p>Then run notebooks 01, 02 and 03 in order. Raw data is in <code>data/raw/</code> (Git LFS) and the README lists every source. Functions live in <code>analysis/</code>, and figures are saved to <code>visualizations/</code>.</p>
+      <p>Then run notebooks 01 to 03 in order (tested on Python 3.9). The README lists every data source, and the functions live in <code>analysis/</code>.</p>
     </section>
 
     <section id="references">
       <h2><span class="num">R</span>References</h2>
       <ol class="refs">
         <li id="ref-1">California Legislature. Senate Bill 79 (Wiener), Housing development: transit-oriented development. Chapter 512, Statutes of 2025. <a href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB79">leginfo.legislature.ca.gov</a></li>
-        <li id="ref-2">Association of Bay Area Governments. "SB 79 Summary." April 2026. <a href="https://abag.ca.gov/sites/default/files/documents/2026-04/SB79-Summary-040826.pdf">abag.ca.gov</a></li>
+        <li id="ref-2">Association of Bay Area Governments. "SB 79 Summary." Last updated July 1, 2026. <a href="https://abag.ca.gov/sites/default/files/documents/2026-04/SB79-Summary-040826.pdf">abag.ca.gov</a></li>
         <li id="ref-3">Metropolitan Transportation Commission. "Senate Bill 79, Transit-Oriented Development Zones." MTC Open Data. <a href="https://opendata.mtc.ca.gov/datasets/ff3aca5ea60145c0ad677edbbf3f896f_1/explore">opendata.mtc.ca.gov</a></li>
         <li id="ref-4">Metropolitan Transportation Commission. "Equity Priority Communities, Plan Bay Area 2050 Plus (ACS 2018&ndash;2022)." MTC Open Data. <a href="https://opendata.mtc.ca.gov/datasets/1ae2ccc15b4a4fe9a6d0cd84ae47f2a5_0/explore">opendata.mtc.ca.gov</a></li>
         <li id="ref-5">Alameda County. "Parcels." Alameda County Open Data Hub. <a href="https://data.acgov.org/datasets/2b026350b5dd40b18ed7a321fdcdba81_0/explore">data.acgov.org</a></li>
