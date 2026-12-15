@@ -15,7 +15,6 @@
 <header class="masthead">
   <div class="masthead-inner">
     <div class="docline">
-      <span>Staff report</span>
       <span class="tag">CYPLAN 101 Final Project</span>
     </div>
     <h1>How much will actually get built?</h1>
@@ -35,21 +34,21 @@
   <nav class="rail" aria-label="Sections">
     <p class="rail-title">Contents</p>
     <ol>
-      <li><a href="#intro" class="is-active"><span>01</span>Introduction</a></li>
-      <li><a href="#data"><span>02</span>Data and cleaning</a></li>
-      <li><a href="#methods"><span>03</span>Methods</a></li>
-      <li><a href="#results"><span>04</span>Results</a></li>
-      <li><a href="#limits"><span>05</span>Limitations</a></li>
-      <li><a href="#ai"><span>06</span>AI disclosure</a></li>
-      <li><a href="#repro"><span>07</span>Reproducibility</a></li>
-      <li><a href="#references"><span>R</span>References</a></li>
+      <li><a href="#intro" class="is-active">Introduction</a></li>
+      <li><a href="#data">Data and cleaning</a></li>
+      <li><a href="#methods">Methods</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#limits">Limitations</a></li>
+      <li><a href="#ai">AI disclosure</a></li>
+      <li><a href="#repro">Reproducibility</a></li>
+      <li><a href="#references">References</a></li>
     </ol>
   </nav>
 
   <main>
 
     <section id="intro">
-      <h2><span class="num">01</span>Introduction</h2>
+      <h2>Introduction</h2>
       <p>SB 79, signed in 2025, requires cities in large transit counties to allow housing at state-set densities near rail and bus rapid transit stops<sup><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup>. But a higher limit does not build anything by itself. It only adds capacity beyond current zoning, and that capacity only turns into housing where owners have a reason to redevelop.</p>
       <p>This matters for renters near transit and for residents of MTC's Equity Priority Communities (EPCs), who could gain access but also face displacement. We wrote this for MTC and city planners. Following MTC's feedback, we make an explicit distinction between capacity, the units SB 79 legally allows, and yield, the units likely to be built. Soft-site capacity is our yield indicator, and it is not a forecast.</p>
       <div class="rq">
@@ -61,7 +60,7 @@
     </section>
 
     <section id="data">
-      <h2><span class="num">02</span>Data and cleaning</h2>
+      <h2>Data and cleaning</h2>
       <p>Raw data was retrieved from four sources: MTC's SB 79 TOD zones<sup><a href="#ref-3">3</a></sup>, Alameda County parcels<sup><a href="#ref-5">5</a></sup>, MTC's EPC tracts<sup><a href="#ref-4">4</a></sup> and a pre-release zoning layer from MTC<sup><a href="#ref-7">7</a></sup>. To reduce our dataset, we placed several filters (Table 1). We also kept only Alameda and Santa Clara EPC tracts (353 to 170) and kept Planned and Special zoning, assuming most allow housing.</p>
 
       <div class="ledger-wrap">
@@ -112,7 +111,7 @@
     </section>
 
     <section id="methods">
-      <h2><span class="num">03</span>Methods</h2>
+      <h2>Methods</h2>
       <p>Each step is a function in <code>analysis/data_processing.py</code>, run in order by <code>build_parcels_tod()</code> or one at a time in notebook 01.</p>
       <ol class="steps">
         <li>Load the data, reproject to EPSG:3310 and filter as in Table 1 (<code>load_raw</code>, <code>clean_parcels</code>, <code>clean_zoning</code>).</li>
@@ -139,7 +138,7 @@
     </section>
 
     <section id="results">
-      <h2><span class="num">04</span>Results</h2>
+      <h2>Results</h2>
 
       <h3><span class="sub">4.1</span>Most capacity sits in the &frac12;-mile bands</h3>
       <p>SB 79 allows 673,290 units across 42,999 parcels. Most capacity sits in the &frac12;-mile bands rather than next to stations: about 65%, versus under 2% within 200&nbsp;ft (Plate 3), mostly because the outer bands cover more land.</p>
@@ -218,18 +217,18 @@
     </section>
 
     <section id="limits">
-      <h2><span class="num">05</span>Limitations and future work</h2>
+      <h2>Limitations and future work</h2>
       <p>We only model density, leaving out height, parking, exemptions and feasibility. Our parcel file has no unit counts, so we cannot subtract existing homes. Net results cover 52% of parcels but only 39% of capacity, and many recorded densities are drafted values MTC has not approved. Next, we plan to test how sensitive the soft-site measure is to its threshold (0.3, 0.5 and 1.0), build station-area typologies, and rerun once MTC finishes the zoning layer.</p>
     </section>
 
     <section id="ai">
-      <h2><span class="num">06</span>AI disclosure</h2>
+      <h2>AI disclosure</h2>
       <!-- TEAM: add any earlier AI use (proposal, midterm, maps) before submitting. -->
       <p>Parts of this page reuse text from our midterm report, which we wrote ourselves. We used Claude (Anthropic) through Claude Code to help with the zoning analysis, fix chart labels, and draft and edit this site. We reviewed the code, reran the pipeline, and had a separate AI audit check each claim against the data.</p>
     </section>
 
     <section id="repro">
-      <h2><span class="num">07</span>Reproducibility</h2>
+      <h2>Reproducibility</h2>
       <pre><code>git clone https://github.com/sbvasoya/sb79-capacity-gap.git
 cd sb79-capacity-gap
 git lfs install &amp;&amp; git lfs pull
@@ -239,7 +238,7 @@ python analysis/data_processing.py   <span class="c"># about 1 minute</span></co
     </section>
 
     <section id="references">
-      <h2><span class="num">R</span>References</h2>
+      <h2>References</h2>
       <ol class="refs">
         <li id="ref-1">California Legislature. Senate Bill 79 (Wiener), Housing development: transit-oriented development. Chapter 512, Statutes of 2025. <a href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB79">leginfo.legislature.ca.gov</a></li>
         <li id="ref-2">Association of Bay Area Governments. "SB 79 Summary." Last updated July 1, 2026. <a href="https://abag.ca.gov/sites/default/files/documents/2026-04/SB79-Summary-040826.pdf">abag.ca.gov</a></li>

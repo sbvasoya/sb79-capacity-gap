@@ -119,8 +119,7 @@ code { font: 0.86em var(--mono); background: #f1f1f1; padding: 0.05em 0.3em; }
 .rail li { border-bottom: 1px solid var(--hair); }
 
 .rail a {
-  display: grid;
-  grid-template-columns: 30px 1fr;
+  display: block;
   padding: 8px 6px;
   text-decoration: none;
   font-size: 14px;
