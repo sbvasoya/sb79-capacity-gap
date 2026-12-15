@@ -1,14 +1,14 @@
 /* SB 79 capacity gap: project site styles
-   Muted slate-and-steel palette, Georgia throughout, monospace for code only. */
+   Muted green-charcoal and moss palette, Georgia throughout, monospace for code only. */
 
 :root {
-  --slate: #2e4053;      /* masthead, headings, code block */
-  --text: #333a40;       /* body text */
-  --mute: #6b7680;       /* secondary text */
-  --hair: #dfe3e6;       /* light dividers */
-  --rule: #c3ccd4;       /* stronger dividers */
-  --accent: #4f7ea6;     /* muted steel blue */
-  --tint: #e8eff5;       /* soft blue highlight */
+  --slate: #2f3b33;      /* deep green-charcoal: masthead, headings, code block */
+  --text: #35392f;       /* body text */
+  --mute: #6e7368;       /* secondary text */
+  --hair: #e3e5df;       /* light dividers */
+  --rule: #c9cdc2;       /* stronger dividers */
+  --accent: #6b8a5e;     /* muted moss */
+  --tint: #edf1e8;       /* soft sage highlight */
   --paper: #ffffff;
   --serif: Georgia, "Times New Roman", serif;
   --mono: "SFMono-Regular", Menlo, Consolas, monospace;
@@ -29,13 +29,13 @@ body {
 a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { color: var(--accent); }
 
-code { font: 0.86em var(--mono); background: #f1f3f5; padding: 0.05em 0.3em; border-radius: 2px; }
+code { font: 0.86em var(--mono); background: #f1f2ee; padding: 0.05em 0.3em; border-radius: 2px; }
 
 /* ---------- masthead ---------- */
 
 .masthead {
   background: var(--slate);
-  color: #f4f6f8;
+  color: #f3f4ef;
   padding: 28px 0 40px;
 }
 
@@ -59,7 +59,7 @@ code { font: 0.86em var(--mono); background: #f1f3f5; padding: 0.05em 0.3em; bor
 
 .docline .tag {
   background: rgba(255, 255, 255, 0.12);
-  color: #e4eaf0;
+  color: #e8ebe2;
   padding: 2px 8px;
 }
 
@@ -74,7 +74,7 @@ code { font: 0.86em var(--mono); background: #f1f3f5; padding: 0.05em 0.3em; bor
 .masthead .dek {
   font-size: clamp(1.1rem, 2vw, 1.35rem);
   font-style: italic;
-  color: #d5dde4;
+  color: #d8ddd1;
   margin: 0 0 28px;
   max-width: 44ch;
 }
@@ -88,14 +88,14 @@ code { font: 0.86em var(--mono); background: #f1f3f5; padding: 0.05em 0.3em; bor
   padding-top: 14px;
 }
 
-.byline dt { color: #a9b7c4; text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; }
+.byline dt { color: #b3bcab; text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; }
 .byline dd { margin: 0; }
-.byline a { color: #f4f6f8; text-decoration-color: rgba(255, 255, 255, 0.5); }
+.byline a { color: #f3f4ef; text-decoration-color: rgba(255, 255, 255, 0.5); }
 .byline a:hover { color: #ffffff; }
 
 .hatch-band {
   height: 10px;
-  background: repeating-linear-gradient(45deg, #b9c6d2 0 1.5px, transparent 1.5px 9px) #f2f5f7;
+  background: repeating-linear-gradient(45deg, #c2cab8 0 1.5px, transparent 1.5px 9px) #f3f5f0;
 }
 
 /* ---------- page grid ---------- */
@@ -162,7 +162,7 @@ h3 {
 
 .rq {
   border-left: 4px solid var(--accent);
-  background: #f6f8fa;
+  background: #f6f7f3;
   padding: 14px 18px 14px 20px;
   margin: 24px 0;
   font-size: 1.1rem;
@@ -239,7 +239,7 @@ sup a { text-decoration: none; color: var(--accent); padding: 0 1px; }
   position: relative;
   aspect-ratio: 16 / 10;
   border: 1px solid var(--hair);
-  background: repeating-linear-gradient(45deg, #e9edf0 0 1px, #fbfcfd 1px 10px);
+  background: repeating-linear-gradient(45deg, #e7eae2 0 1px, #fbfcf9 1px 10px);
   display: grid;
   place-items: center;
   padding: 24px;
@@ -276,7 +276,7 @@ sup a { text-decoration: none; color: var(--accent); padding: 0 1px; }
 
 pre {
   background: var(--slate);
-  color: #eef2f5;
+  color: #eef0ea;
   font: 400 13.5px/1.6 var(--mono);
   padding: 18px 20px;
   overflow-x: auto;
@@ -285,7 +285,7 @@ pre {
 }
 
 pre code { background: none; padding: 0; font: inherit; color: inherit; }
-pre .c { color: #a9b7c3; }
+pre .c { color: #aeb7a5; }
 
 .refs { padding-left: 1.6em; font-size: 14.5px; line-height: 1.55; }
 .refs li { margin-bottom: 8px; max-width: none; }
