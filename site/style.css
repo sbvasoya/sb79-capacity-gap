@@ -8,8 +8,8 @@
   --mute: #5c5c5c;
   --hair: #d6d6d6;
   --signal: #ffd21f;
-  --sans: "Public Sans", "Helvetica Neue", Arial, sans-serif;
-  --mono: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
+  --serif: Georgia, "Times New Roman", serif;
+  --mono: "SFMono-Regular", Menlo, Consolas, monospace;
   --hatch: repeating-linear-gradient(45deg, var(--ink) 0 2px, transparent 2px 9px);
 }
 
@@ -21,7 +21,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 400 17px/1.62 var(--sans);
+  font: 400 17.5px/1.65 var(--serif);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -49,7 +49,7 @@ code { font: 0.86em var(--mono); background: #f1f1f1; padding: 0.05em 0.3em; }
   flex-wrap: wrap;
   gap: 8px 24px;
   justify-content: space-between;
-  font: 500 12px/1.4 var(--mono);
+  font: 500 12px/1.4 var(--serif);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   border-bottom: 1px solid #444;
@@ -63,10 +63,10 @@ code { font: 0.86em var(--mono); background: #f1f1f1; padding: 0.05em 0.3em; }
 }
 
 .masthead h1 {
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(2.3rem, 5.4vw, 4.2rem);
   line-height: 1.02;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
   margin: 36px 0 12px;
   max-width: 16ch;
 }
@@ -82,7 +82,7 @@ code { font: 0.86em var(--mono); background: #f1f1f1; padding: 0.05em 0.3em; }
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 12px 32px;
-  font: 400 13px/1.5 var(--mono);
+  font: 400 13px/1.5 var(--serif);
   border-top: 1px solid #444;
   padding-top: 14px;
 }
@@ -107,7 +107,7 @@ code { font: 0.86em var(--mono); background: #f1f1f1; padding: 0.05em 0.3em; }
 .rail { position: sticky; top: 24px; align-self: start; }
 
 .rail-title {
-  font: 600 11px/1 var(--mono);
+  font: 600 11px/1 var(--serif);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--mute);
@@ -126,7 +126,7 @@ code { font: 0.86em var(--mono); background: #f1f1f1; padding: 0.05em 0.3em; }
   line-height: 1.3;
 }
 
-.rail a span { font: 500 12px/1.6 var(--mono); color: var(--mute); }
+.rail a span { font: 500 12px/1.6 var(--serif); color: var(--mute); }
 .rail a.is-active { background: var(--signal); }
 .rail a.is-active span { color: var(--ink); }
 
@@ -149,7 +149,7 @@ main p, main li { max-width: 70ch; }
 
 .glance b {
   display: inline-block;
-  font: 600 clamp(1.5rem, 2.6vw, 2.1rem)/1.1 var(--mono);
+  font: 600 clamp(1.5rem, 2.6vw, 2.1rem)/1.1 var(--serif);
   letter-spacing: -0.02em;
   background: linear-gradient(transparent 58%, var(--signal) 58%);
   margin-bottom: 6px;
@@ -164,8 +164,8 @@ h2 {
   align-items: baseline;
   gap: 16px;
   font-size: clamp(1.6rem, 3vw, 2.2rem);
-  font-weight: 800;
-  letter-spacing: -0.015em;
+  font-weight: 700;
+  letter-spacing: 0;
   line-height: 1.15;
   border-top: 3px solid var(--ink);
   padding-top: 14px;
@@ -173,7 +173,7 @@ h2 {
 }
 
 h2 .num {
-  font: 500 0.55em/1 var(--mono);
+  font: 500 0.55em/1 var(--serif);
   border: 1.5px solid var(--ink);
   padding: 5px 7px 4px;
   transform: translateY(-4px);
@@ -185,7 +185,7 @@ h3 {
   margin: 40px 0 10px;
 }
 
-h3 .sub { font: 500 0.78em var(--mono); color: var(--mute); margin-right: 10px; }
+h3 .sub { font: 500 0.78em var(--serif); color: var(--mute); margin-right: 10px; }
 
 .rq {
   border-left: 6px solid var(--ink);
@@ -199,13 +199,13 @@ h3 .sub { font: 500 0.78em var(--mono); color: var(--mute); margin-right: 10px; 
 .rq small {
   display: block;
   margin-top: 10px;
-  font: 400 13px/1.5 var(--mono);
+  font: 400 13px/1.5 var(--serif);
   color: var(--mute);
 }
 
 .takeaway strong { background: var(--signal); padding: 0 4px; }
 
-sup { line-height: 0; font: 500 0.68em var(--mono); }
+sup { line-height: 0; font: 500 0.68em var(--serif); }
 sup a { text-decoration: none; padding: 0 1px; }
 
 /* ---------- tables ---------- */
@@ -224,7 +224,7 @@ sup a { text-decoration: none; padding: 0 1px; }
 .ledger caption {
   caption-side: top;
   text-align: left;
-  font: 600 12px/1.4 var(--mono);
+  font: 700 13px/1.4 var(--serif);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   padding-bottom: 8px;
@@ -232,7 +232,7 @@ sup a { text-decoration: none; padding: 0 1px; }
 
 .ledger th {
   text-align: left;
-  font: 600 11px/1.3 var(--mono);
+  font: 400 12px/1.3 var(--serif);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--mute);
@@ -243,7 +243,7 @@ sup a { text-decoration: none; padding: 0 1px; }
 
 .ledger td { padding: 8px 10px; border-bottom: 1px solid var(--hair); vertical-align: top; }
 .ledger tr:last-child td { border-bottom: 0; }
-.ledger .n { text-align: right; font-family: var(--mono); white-space: nowrap; }
+.ledger .n { text-align: right; font-family: var(--serif); white-space: nowrap; }
 .ledger th.n { text-align: right; }
 
 /* ---------- plates (figures) ---------- */
@@ -280,7 +280,7 @@ sup a { text-decoration: none; padding: 0 1px; }
 .map-stub-card .label {
   display: inline-block;
   background: var(--signal);
-  font: 600 11px/1 var(--mono);
+  font: 600 11px/1 var(--serif);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 5px 7px;
@@ -293,7 +293,7 @@ sup a { text-decoration: none; padding: 0 1px; }
 
 .dd { list-style: none; padding: 0; margin: 16px 0; border-top: 1px solid var(--ink); }
 .dd li { display: grid; grid-template-columns: 112px 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--hair); max-width: none; }
-.dd b { font: 600 12px/1.6 var(--mono); }
+.dd b { font: 700 14px/1.6 var(--serif); }
 
 .steps { padding-left: 1.3em; }
 .steps li { margin-bottom: 6px; }
@@ -318,7 +318,7 @@ pre .c { color: #9a9a9a; }
 /* ---------- footer ---------- */
 
 .site-foot { border-top: 3px solid var(--ink); padding: 18px 0 40px; }
-.site-foot-inner { font: 400 12.5px/1.6 var(--mono); color: var(--mute); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+.site-foot-inner { font: 400 12.5px/1.6 var(--serif); color: var(--mute); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 
 /* ---------- small screens ---------- */
 
