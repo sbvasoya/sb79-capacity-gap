@@ -218,10 +218,8 @@
 cd sb79-capacity-gap
 git lfs install &amp;&amp; git lfs pull
 pip install -r requirements.txt
-python analysis/data_processing.py
-python analysis/story_map.py
-python analysis/soft_sites.py</code></pre>
-      <p>Then run notebooks 01 to 03 in order (tested on Python 3.9). The README lists every data source, and the functions live in <code>analysis/</code>.</p>
+jupyter notebook main.ipynb</code></pre>
+      <p>Then choose Kernel &rarr; Restart &amp; Run All. <code>main.ipynb</code> runs everything from the raw data to every chart and map (tested on Python 3.9). The README lists every data source, and the functions live in <code>analysis/</code>.</p>
     </section>
 
     <section id="references">

@@ -76,7 +76,8 @@ Raw files are stored with **Git LFS**. Run `git lfs install` before cloning, or 
 ```
 data/raw/              # raw data (Git LFS)
 data/processed/        # parcels_tod.parquet (masked parcels), parcels_tod_clean.parquet (final)
-analysis/              # data_processing.py (raw → processed), visualize.py (charts, map)
+main.ipynb             # single entry point: runs the whole pipeline, raw data → charts and maps
+analysis/              # data_processing.py (raw → processed), visualize.py (charts, map), story_map.py / soft_sites.py / berkeley_map.py (interactive maps)
 notebooks/             # 01_data_cleaning.ipynb → 02_eda.ipynb → 03_zoning_uplift.ipynb
 visualizations/charts/ # EDA charts
 visualizations/maps/   # county-wide map
@@ -87,7 +88,7 @@ site/                  # website styles and script
 
 ## How to run
 1. Clone with Git LFS (see above) and install dependencies (tested on Python 3.9): `pip install -r requirements.txt`
-2. Regenerate `data/processed/` from `data/raw/` by running `python analysis/data_processing.py` from the project root.
-3. Run `notebooks/01_data_cleaning.ipynb`, then `notebooks/02_eda.ipynb`, then `notebooks/03_zoning_uplift.ipynb`, from inside `notebooks/`. All three import their functions from `analysis/`.
+2. Open `main.ipynb` in the project root and choose Kernel → Restart & Run All. It runs cleaning, the spatial joins, every chart, the net-capacity analysis and the three interactive maps, writing to `data/processed/`, `visualizations/` and `site/map.js` (about a minute; the Berkeley map needs internet for basemap tiles).
+3. Optional: `notebooks/01_data_cleaning.ipynb`, `02_eda.ipynb` and `03_zoning_uplift.ipynb` (run from inside `notebooks/`) walk through the same steps in more detail. `python analysis/data_processing.py` rebuilds just the processed data.
 
 Loading the full parcel file takes about a minute. To skip it, start from `data/processed/parcels_tod.parquet`.
