@@ -498,7 +498,7 @@ const labels=["The question","BART stations","Bus rapid transit","Distance from 
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 $("legend").open=innerWidth>940;
 CH.forEach((_, i) => {
-  const d = document.createElement("button"); d.innerHTML='<span>'+String(i+1).padStart(2,"0")+'</span>'+labels[i];
+  const d = document.createElement("button"); d.textContent=labels[i];
   d.setAttribute("aria-label",CH[i].title);
   d.onclick = () => {setAuto(false);go(i)}; dotsEl.appendChild(d);
 });
@@ -528,7 +528,7 @@ function go(i) {
   if(anim){cancelAnimationFrame(anim.id);anim=null}
   const text=$("text"),active=dotsEl.querySelectorAll("button")[step];
   active.after(text);
-  $("index").textContent=String(step+1).padStart(2,'0')+' / 08';
+  $("index").textContent='Chapter '+(step+1)+' of 8';
   $("nav").style.setProperty('--pct',100*(step+1)/CH.length+'%');
   if(!reduced)text.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:310});
     $("kicker").innerHTML = `${ch.kicker} <span>· ${step + 1} of ${CH.length}</span>`;
