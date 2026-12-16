@@ -9,24 +9,23 @@
 </head>
 <body>
 
-<header class="masthead">
-  <div class="masthead-inner">
-    <div class="docline">
-      <span class="tag">CYPLAN 101 Final Project</span>
-    </div>
-    <h1>How much will actually get built?</h1>
-    <p class="dek">SB 79's housing capacity gap near transit in Alameda County</p>
-    <dl class="byline">
+<header id="atlas">
+<canvas aria-label="Berkeley study area. Each dot shows estimated gross units on a parcel in the project’s Berkeley map."></canvas>
+<nav class="top"><a class="brand" href="#atlas"><i></i> SB 79 <span>Housing Atlas</span></a><a href="#intro">Report</a><a href="#methods">Methods</a><a href="#results">Findings</a><a href="#team">Team</a><div class="progress-track" aria-hidden="true"><div id="progress"></div></div></nav>
+<div class="story"><div class="kicker">Alameda County &nbsp; / &nbsp; California</div>
+<h1>How much<br>will actually<br>get built?</h1>
+<p>SB 79’s housing capacity gap near transit in Alameda County</p>
+<a class="read" href="#tour">Explore the map <b>↓</b></a></div>
+<div class="controls"><button aria-label="Zoom in">+</button><button aria-label="Zoom out">−</button><button aria-label="Reset map">⌖</button></div>
+<div class="layers" aria-label="Map layer"></div><div class="key"><strong>Berkeley</strong> · Allowed units per parcel<div></div></div>
+<div class="stats"><div><small>Countywide</small>Study findings</div><div><b>42,999</b>Eligible parcels</div><div><b>673,290</b>Allowed units</div><div><b>12%</b>Capacity on soft sites</div></div>
+</header><section id="tour" aria-label="Berkeley map story"><div class="stage"><canvas aria-label="Berkeley parcels by story chapter"></canvas><div class="key"></div></div><div><article><small>Berkeley &nbsp; / &nbsp; 01</small><h2>The Berkeley study area</h2><p>Each dot marks a parcel in the Berkeley map. The totals above cover Alameda County. Scroll to see how the same parcels look through four different lenses.</p></article><article><small>Berkeley &nbsp; / &nbsp; 02</small><h2>Distance to transit</h2><p>Of the 11,347 mapped parcels, 8,709 fall in the outer half-mile band. Just 75 are within 200 feet of a stop.</p></article><article><small>Berkeley &nbsp; / &nbsp; 03</small><h2>Room for housing</h2><p>Each marker represents one parcel in both views. In 3D, a parcel allowing 40 homes rises twice as high as one allowing 20. Heights stop at 100 units so a few very large parcels don’t flatten the rest of the map.<br><br>Drag sideways to rotate the 3D map. Drag up or down with a mouse to tilt it. Hover or tap a parcel for the full count. These are allowed homes, including those already permitted by local zoning.</p></article><article><small>Berkeley &nbsp; / &nbsp; 04</small><h2>Equity priority areas</h2><p>The highlighted dots fall within MTC Equity Priority Communities. Here, 961 map points fall in High tracts and 444 in Highest tracts.</p></article><article><small>Berkeley &nbsp; / &nbsp; 05</small><h2>Where change is more likely</h2><p>On 969 mapped parcels, the assessed building value is less than half the land value. That makes them possible redevelopment sites. Another 543 lack a usable ratio.</p><a href="#intro">Read the full report ↓</a></article></div></section>
+<details id="team"><summary>CYPLAN 101 &nbsp; / &nbsp; Group 27 &nbsp; · &nbsp; Project credits</summary><dl class="byline">
       <div><dt>Prepared by</dt><dd>Rohan Kosalge, Abhishek Dandekar, Bhairavi Senthilkumar, Suhani Vasoya</dd></div>
       <div><dt>Course</dt><dd>CYPLAN 101, Group 27, Track B, Fall 2026</dd></div>
       <div><dt>Partner</dt><dd>Metropolitan Transportation Commission (MTC)</dd></div>
       <div><dt>Code and data</dt><dd><a href="https://github.com/sbvasoya/sb79-capacity-gap">github.com/sbvasoya/sb79-capacity-gap</a></dd></div>
-    </dl>
-  </div>
-</header>
-<div class="hatch-band" aria-hidden="true"></div>
-
-<div class="page">
+    </dl></details><div class="page">
 
   <nav class="rail" aria-label="Sections">
     <p class="rail-title">Contents</p>
@@ -88,7 +87,7 @@
       <p>We checked every dataset for missing values as we loaded it (notebook 01). The parcel, TOD and EPC files have no nulls, but two problems were hiding. About 3,300 parcels have a code or blank instead of a year for their latest recorded document, so recent activity is undercounted. And 80% of zoning polygons use a placeholder (&minus;5555 or &minus;9999) instead of a maximum density, which we kept as a status rather than guess (Figure 2).</p>
 
       <figure class="plate narrow">
-        <img src="visualizations/charts/chart5_zoning_coverage.png" alt="Horizontal stacked bars by EPC level. A density is recorded for 53% of non-EPC parcels, 61% High, 50% Higher and 42% Highest; 'not regulated' covers 23% of non-EPC parcels and 56% of Highest EPC parcels." loading="lazy">
+        <div class="bars"><div>Outside EPCs<b>53%</b><div><div style="width:53%"></div></div></div><div>High<b>61%</b><div><div style="width:61%"></div></div></div><div>Higher<b>50%</b><div><div style="width:50%"></div></div></div><div>Highest<b>42%</b><div><div style="width:42%"></div></div></div></div>
         <figcaption>
           <p><b>Figure 2.</b> Share of TOD parcels in each EPC level with a recorded maximum density.</p>
           <p class="why">Net numbers only use the blue share. &ldquo;Not regulated&rdquo; covers 56% of &ldquo;Highest&rdquo; EPC parcels but 23% outside EPCs.</p>
@@ -134,9 +133,16 @@
 
     <section id="results">
       <h2>Results</h2>
+      <div class="mapnav"><a href="#county-map">01 &nbsp; Countywide capacity ↓</a><a href="#threshold-map">02 &nbsp; Soft-site sensitivity ↓</a></div>
+      <div class="interactive" id="county-map">
+      <div class="mapline"><small>Interactive map 01</small><a href="visualizations/maps/sb79_story_map.html" target="_blank" rel="noopener">Open full map ↗</a></div>
+      <h3>Where does SB 79 add capacity?</h3>
+      <p>Press Play for the eight-chapter tour, or choose a chapter to jump ahead. Use the map key to compare transit zones and equity priority areas.</p>
+      <iframe loading="lazy" src="visualizations/maps/sb79_story_map.html" title="Where does SB 79 add capacity?" allowfullscreen></iframe>
+      </div>
 
       <h3>Most capacity sits in the &frac12;-mile bands</h3>
-      <p>SB 79 allows 673,290 units across 42,999 parcels. Most capacity sits in the &frac12;-mile bands rather than next to stations: about 65%, versus under 2% within 200&nbsp;ft (Figure 3), mostly because the outer bands cover more land. Map 1 will show this parcel by parcel.</p>
+      <p>SB 79 allows 673,290 units across 42,999 parcels. Most capacity sits in the &frac12;-mile bands rather than next to stations: about 65%, versus under 2% within 200&nbsp;ft (Figure 3), mostly because the outer bands cover more land.</p>
 
       <figure class="plate narrow">
         <img src="visualizations/charts/chart1_units_by_zone.png" alt="Horizontal bar chart. Tier 1 half-mile rings hold about 332,000 allowed units, far more than any other zone; 200-foot zones hold under 9,000 each." loading="lazy">
@@ -146,17 +152,7 @@
         </figcaption>
       </figure>
 
-      <figure class="plate">
-        
-        <!-- Replace this stub with:
-             <iframe src="visualizations/maps/map1_capacity_explorer.html" title="Interactive map of SB 79 capacity by parcel" loading="lazy"></iframe> -->
-        <div class="map-stub">
-          <div class="map-stub-card">
-            <span class="label">Map 1, in progress</span>
-            <p>Gross, net and soft-site capacity by parcel, with an EPC overlay.</p>
-          </div>
-        </div>
-      </figure>
+      
 
       <h3>EPC capacity leans on Tier 2</h3>
       <p>Tier 1 is heavy rail such as BART, and Tier 2 is bus rapid transit, light rail and some commuter rail. Capacity in EPCs leans much more heavily on Tier 2 (Figure 4). Tier 2 makes up 11% of allowed units outside EPCs, compared with 46% in &ldquo;High,&rdquo; 76% in &ldquo;Higher&rdquo; and 64% in &ldquo;Highest&rdquo; EPCs, mainly along AC Transit's Tempo line.</p>
@@ -170,7 +166,7 @@
       </figure>
 
       <h3>Only a small slice sits on soft sites</h3>
-      <p>Only 12.0% of allowed capacity sits on soft sites (Figure 5). That share is lower in &ldquo;Higher&rdquo; (7.0%) and &ldquo;Highest&rdquo; (8.4%) EPCs than elsewhere (about 14%). Map 2 will let readers vary the threshold.</p>
+      <p>Only 12.0% of allowed capacity sits on soft sites (Figure 5). That share is lower in &ldquo;Higher&rdquo; (7.0%) and &ldquo;Highest&rdquo; (8.4%) EPCs than elsewhere (about 14%).</p>
 
       <figure class="plate narrow">
         <img src="visualizations/charts/chart4_allowed_vs_soft.png" alt="Dumbbell chart by EPC level. Outside EPCs about 411,000 units are allowed and about 56,000 sit on soft sites; the gap is proportionally wider in Higher and Highest EPCs." loading="lazy">
@@ -180,27 +176,23 @@
         </figcaption>
       </figure>
 
-      <figure class="plate">
-        
-        <!-- Replace this stub with:
-             <iframe src="visualizations/maps/map2_soft_site_slider.html" title="Interactive map of soft sites by threshold" loading="lazy"></iframe> -->
-        <div class="map-stub">
-          <div class="map-stub-card">
-            <span class="label">Map 2, in progress</span>
-            <p>Soft sites as the threshold slides from 0.3 to 1.0.</p>
-          </div>
-        </div>
-      </figure>
+      
 
+      <div class="interactive" id="threshold-map">
+      <div class="mapline"><small>Interactive map 02</small><a href="visualizations/maps/soft_sites.html" target="_blank" rel="noopener">Open full map ↗</a></div>
+      <h3>How much does the cutoff matter?</h3>
+      <p>Moving the cutoff from 0.30 to 1.00 increases the capacity on soft sites from 61,907 to 128,358 units. The number of homes allowed under SB 79 stays the same. Only the parcels we classify as likely redevelopment sites change.</p>
+      <iframe loading="lazy" src="visualizations/maps/soft_sites.html" title="How much does the cutoff matter?" allowfullscreen></iframe>
+      </div>
       <h3>What SB 79 actually adds</h3>
       <p>Figure 6 covers the 22,577 parcels where we know current zoning. SB 79 allows 265,127 units there, but about half are already allowed, so 126,886 (48%) are new. Current zoning is tighter in EPCs (median 29 units per acre in &ldquo;Higher&rdquo; and &ldquo;Highest&rdquo; EPCs, versus 43.6 elsewhere), and a slightly larger share of capacity is new there (51% versus 45%). Across all parcels, net capacity is between 126,886 and 535,049 units.</p>
       <p>What surprised us most was how little new capacity sits on soft sites: 6.6% overall, and just 165 units (2%) in &ldquo;Highest&rdquo; EPCs. The &ldquo;Higher&rdquo; and &ldquo;Highest&rdquo; EPCs gain relatively more room, but less of it is on soft sites.</p>
 
       <figure class="plate narrow">
-        <img src="visualizations/charts/chart6_capacity_funnel.png" alt="Grouped horizontal bars by EPC level for parcels with recorded zoning: gross allowed units, net units added beyond current zoning (about half of gross), and net units on soft sites (a small fraction; 165 in Highest EPCs)." loading="lazy">
+        <div class="bars"><div>Gross capacity<b>265,127</b><div><div style="width:100%"></div></div></div><div>New capacity<b>126,886</b><div><div style="width:48%"></div></div></div><div>New capacity on soft sites<b>≈8,400</b><div><div style="width:3.16%"></div></div></div></div>
         <figcaption>
-          <p><b>Figure 6.</b> Gross, net and soft-site net units by EPC level, for parcels with known zoning.</p>
-          <p class="why">It combines the net and soft-site results.</p>
+          <p><b>Figure 6.</b> Countywide gross, net and estimated soft-site net units, for parcels with known zoning.</p>
+          <p class="why">The soft-site estimate uses the rounded share of 6.6% of net capacity.</p>
         </figcaption>
       </figure>
 
@@ -216,15 +208,19 @@
       <h2>AI disclosure</h2>
       <!-- TEAM: add any earlier AI use (proposal, midterm, maps) before submitting. -->
       <p>Parts of this page reuse text from our midterm report, which we wrote ourselves. We used Claude (Anthropic) through Claude Code to help with the zoning analysis, fix chart labels, and draft and edit this site. We reviewed the code, reran the pipeline, and had a separate AI audit check each claim against the data.</p>
-    </section>
+    <p>OpenAI Codex helped design and implement the interactive website, including the Berkeley map, countywide story map, soft-site sensitivity analysis and summary charts.</p></section>
 
     <section id="repro">
       <h2>Reproducibility</h2>
+<h3>Interactive map data</h3><p>The opening map and scroll tour use the project’s Berkeley parcel map. Dots represent parcel bounding-box centers. Transit bands and gross units come from the map, equity levels from the tract containing each dot, and soft-site status from county assessments matched by parcel number. These illustrative counts are separate from the countywide analysis.</p>
+      <p>The two countywide maps use the same 42,999 parcels. The second map matches assessor records by parcel number and applies a strict building-to-land value ratio cutoff. Its comparison bars show each group’s share of allowed units on soft sites.</p>
       <pre><code>git clone https://github.com/sbvasoya/sb79-capacity-gap.git
 cd sb79-capacity-gap
 git lfs install &amp;&amp; git lfs pull
 pip install -r requirements.txt
-python analysis/data_processing.py   <span class="c"># about 1 minute</span></code></pre>
+python analysis/data_processing.py
+python analysis/story_map.py
+python analysis/soft_sites.py</code></pre>
       <p>Then run notebooks 01 to 03 in order (tested on Python 3.9). The README lists every data source, and the functions live in <code>analysis/</code>.</p>
     </section>
 
@@ -247,13 +243,13 @@ python analysis/data_processing.py   <span class="c"># about 1 minute</span></co
   </main>
 </div>
 
-<footer class="site-foot">
+<dialog aria-label="Expanded figure"><button aria-label="Close figure">×</button><div></div></dialog><footer class="site-foot">
   <div class="site-foot-inner">
     <span>CYPLAN 101, Urban Data and GIS, UC Berkeley, Fall 2026</span>
     <span>Group 27, Track B</span>
   </div>
 </footer>
 
-<script src="site/main.js"></script>
+<script src="site/map.js"></script><script src="site/main.js"></script>
 </body>
 </html>

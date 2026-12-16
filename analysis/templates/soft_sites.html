@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soft-site sensitivity | SB 79 Housing Atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142039;font:14px/1.45 "Helvetica Neue",Arial,sans-serif;display:grid;grid-template-columns:minmax(290px,34%) 1fr;height:100dvh}
+aside{padding:clamp(18px,3vw,44px);overflow:auto}h1{font-size:clamp(25px,2.3vw,40px);line-height:1.06;letter-spacing:-.045em;margin:12px 0}
+small{color:#46587a}p{color:#43516b;margin:12px 0}strong{color:#344fd1;font-size:12px;letter-spacing:.06em}
+label{display:flex;justify-content:space-between;align-items:center;font-weight:600}output{font-size:23px;color:#354dd1;font-variant-numeric:tabular-nums}
+input{width:100%;accent-color:#354dd1;margin:9px 0}button,select{font:inherit;font-size:13px;border:1px solid #dde2eb;background:white;color:inherit;border-radius:20px;padding:8px 13px;cursor:pointer}
+#play{background:#17223b;color:white;min-width:84px}button:hover{border-color:#344fd1}
+.row{display:flex;justify-content:space-between;align-items:center;gap:6px}
+#units{font-size:clamp(32px,3.3vw,53px);letter-spacing:-.045em;color:#354dd1;font-weight:550;line-height:1.2}
+section{border-top:1px solid #dfe4eb;margin:18px 0;padding-top:14px}
+#bars div{display:grid;grid-template-columns:85px 1fr 48px;align-items:center;gap:6px;font-size:12px;margin:9px 0;text-align:right}
+#bars span{text-align:left}i{height:7px;background:#edf0f6;border-radius:4px;overflow:hidden}em{display:block;height:100%;background:#d0357a}
+main{position:relative;min-height:0;background:#f5f4ee;overflow:hidden}
+canvas{width:100%;height:100%;display:block}
+header,footer{position:absolute;left:14px;right:14px;display:flex;align-items:center;gap:12px;justify-content:space-between;font-size:12px}
+header{top:14px}footer{bottom:14px;justify-content:center;background:#ffffffeb;margin:auto;padding:10px;width:fit-content;border-radius:8px}
+footer span:before{content:"";display:inline-block;background:#d0357a;width:9px;height:9px;border-radius:50%;margin-right:6px}footer span+span:before{background:#a3b1c6}
+@media(max-width:660px){body{grid-template-columns:1fr;grid-template-rows:47% 53%}main{grid-row:1}aside{padding:15px 20px}header{top:6px}footer{bottom:4px;padding:4px}h1{font-size:23px}p{margin:6px 0}section{margin:12px 0}}
+#offline{position:absolute;pointer-events:none}
+
+canvas{position:absolute;inset:0;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+#zoom{display:grid;position:absolute;right:14px;top:62px;box-shadow:0 2px 12px #14203920}
+#zoom button{border-radius:0;padding:3px;width:34px;height:34px;font-size:20px}
+header strong{background:#ffffffeb;padding:6px 10px;border-radius:6px}
+#credit{position:absolute;bottom:0;right:0;font:10px Arial;background:#ffffffeb;padding:2px 5px}
+#credit a{color:#29354a}footer{bottom:19px}
+@media(max-width:660px){header strong{display:none}header{justify-content:flex-end}#zoom{top:48px}}
+
+body,button,select,input,output{font-family:"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+aside h1,#story #title{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.2;font-weight:400;letter-spacing:normal;color:#131e35}
+aside p,#story #body{font-size:clamp(16px,1.6vw,17.5px);line-height:1.7;font-weight:400;letter-spacing:normal;color:#29354a}
+#story #statValue,aside #units,aside output{font-weight:400;letter-spacing:normal}
+aside b,aside label,#story #dots button.on,#story #head b{font-weight:500;letter-spacing:normal}
+#story #dots button{letter-spacing:normal}
+#story #statLabel,aside small{font-size:13px;line-height:1.5}
+</style>
+<aside>
+<strong>ALAMEDA COUNTY &nbsp; / &nbsp; SB 79</strong>
+<h1>What counts as a soft site?</h1>
+<p>A parcel qualifies when its assessed building value divided by its land value falls below the cutoff. The study uses 0.50.</p>
+<label for="ratio">Ratio cutoff <output id="value">0.50</output></label>
+<input id="ratio" type="range" min="30" max="100" step="1" value="50">
+<div class="row"><small>0.30</small><button id="play">▶ Play</button><button id="reset">Reset</button><small>1.00</small></div>
+<section><div id="units"></div><b>Allowed units on soft sites</b><p id="summary"></p></section>
+<b>Share of capacity on soft sites</b>
+<div id="bars"></div>
+<small>Each percentage uses the allowed units in that equity priority group. Counts cover the county at every zoom. A soft site is a redevelopment indicator, not a construction forecast.</small>
+<p><small>Source · Alameda County assessments and MTC transit zones and Equity Priority Communities. Drag to pan or use + and − to zoom. The background shows local zoning boundaries.</small></p>
+</aside>
+<main><img alt="" id="offline" src="__BACKGROUND__"><canvas aria-label="Map showing eligible parcels in gray and soft sites in pink"></canvas>
+<header><strong>PARCEL MAP</strong><select aria-label="Map extent" id="area"><option>Countywide</option><option>Berkeley</option><option selected>Oakland corridor</option><option>Hayward</option><option>Fremont</option><option>Dublin / Pleasanton</option></select></header>
+<div id="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="home" aria-label="Recenter map">⌖</button></div>
+<div id="credit">Zoning geography · MTC, 2026</div>
+<footer><span>Soft site</span><span>Other eligible parcel</span></footer></main>
+<script>
+const {rows,zones}=__DATA__;
+const $=id=>document.getElementById(id),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),base=document.createElement('canvas'),g=base.getContext('2d');
+const groups=['Not EPC','High','Higher','Highest'],totals=[0,0,0,0],fmt=n=>n.toLocaleString('en-US');
+const extents=[[-122.31,37.46,-121.69,37.91],[-122.31,37.83,-122.23,37.89],[-122.311,37.71,-122.14,37.885],[-122.14,37.59,-121.99,37.72],[-122.06,37.46,-121.88,37.61],[-121.99,37.63,-121.83,37.73]];
+const labels=[['Berkeley',-122.27,37.87],['Oakland',-122.27,37.80],['San Leandro',-122.16,37.72],['Hayward',-122.08,37.67],['Fremont',-121.98,37.55],['Dublin',-121.93,37.71],['Pleasanton',-121.88,37.66],['Livermore',-121.77,37.68]];
+for(const r of rows){r[4]=groups.indexOf(r[4]);totals[r[4]]+=r[2]}
+const total=totals.reduce((a,b)=>a+b,0);
+$('bars').innerHTML=groups.map((name,i)=>'<div><span>'+name+'</span><i><em id="bar'+i+'"></em></i><b id="pct'+i+'"></b></div>').join('');
+let pos,project,rad,timer,zoom=1,panX=0,panY=0,drag,frame=0;
+const merc=lat=>Math.asinh(Math.tan(lat*Math.PI/180))*180/Math.PI;
+const coords=rows.map(r=>[r[0],merc(r[1])]);
+function layout(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio,2),a=$('area').selectedIndex;
+ if(!w||!h)return;
+ canvas.width=base.width=w*d;canvas.height=base.height=h*d;
+ g.scale(d,d);ctx.scale(d,d);
+ const [l,b,r,t]=extents[a],k=zoom*Math.max(1,Math.min((w-44)/(r-l),(h-110)/(merc(t)-merc(b))));
+ const ox=w/2+panX-(l+r)*k/2,oy=h/2+panY+(merc(t)+merc(b))*k/2;
+ project=([x,y])=>[ox+x*k,oy-merc(y)*k];
+ pos=coords.map(([x,y])=>[ox+x*k,oy-y*k]);rad=Math.min(3,Math.max(1.05,k/2200));
+ const offline=$('offline');
+ Object.assign(offline.style,{left:(ox-122.41*k)+'px',top:(oy-merc(37.98)*k)+'px',width:.84*k+'px',height:.78*k+'px'});
+ for(const f of zones.features){
+ const shape=f.geometry;g.beginPath();
+ for(const poly of shape.type==='Polygon'?[shape.coordinates]:shape.coordinates)for(const ring of poly){
+ ring.forEach((p,i)=>i?g.lineTo(...project(p)):g.moveTo(...project(p)));g.closePath()}
+ g.strokeStyle='#8497bd99';g.lineWidth=1;g.stroke()
+ }
+ g.fillStyle='#8397b29c';for(const [x,y] of pos)g.fillRect(x-rad/2,y-rad/2,rad,rad);
+ update()
+}
+function update(){
+ const cut=+$('ratio').value,sums=[0,0,0,0];let parcels=0,units=0;
+ $('value').textContent=(cut/100).toFixed(2);$('ratio').setAttribute('aria-valuetext',$('value').textContent);
+ const w=canvas.clientWidth,h=canvas.clientHeight;
+ ctx.clearRect(0,0,w,h);ctx.drawImage(base,0,0,w,h);ctx.fillStyle='#d0357ad9';ctx.beginPath();
+ for(let i=0;i<rows.length;i++){
+ const r=rows[i];if(r[3]<0||r[3]>cut)continue;
+ parcels++;units+=r[2];sums[r[4]]+=r[2];const [x,y]=pos[i];if(x<0||x>w||y<0||y>h)continue;ctx.moveTo(x+rad,y);ctx.arc(x,y,rad,0,Math.PI*2)
+ }
+ ctx.fill();ctx.font='500 12px "Helvetica Neue",Arial,sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#f5f4ee';ctx.fillStyle='#17223b';ctx.textAlign='center';
+ for(const [name,a,b] of labels){const [x,y]=project([a,b]);if(x<0||x>w||y<66||y>h-35)continue;const tx=Math.max(42,Math.min(x,w-42));ctx.strokeText(name,tx,y-9);ctx.fillText(name,tx,y-9)}
+ $('units').textContent=fmt(units);$('summary').textContent=fmt(parcels)+' parcels hold '+(100*units/total).toFixed(1)+'% of countywide capacity.';
+ sums.forEach((n,i)=>{const pct=(100*n/totals[i]).toFixed(1)+'%';$('bar'+i).style.width=pct;$('pct'+i).textContent=pct})
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}
+$('play').onclick=()=>{
+ if(timer){stop();return}
+ if(+$('ratio').value===100)$('ratio').value=30;
+ $('play').textContent='Ⅱ Pause';update();
+ timer=setInterval(()=>{$('ratio').stepUp();update();if(+$('ratio').value===100)stop()},150)
+}
+function center(){panX=panY=0;zoom=1;layout()}
+function change(factor){const next=Math.max(.65,Math.min(18,zoom*factor));panX*=next/zoom;panY*=next/zoom;zoom=next;layout()}
+$('plus').onclick=()=>change(1.45);$('minus').onclick=()=>change(1/1.45);$('home').onclick=center;
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX-panX,e.clientY-panY]};
+canvas.onpointermove=e=>{if(!drag)return;panX=e.clientX-drag[0];panY=e.clientY-drag[1];if(!frame)frame=requestAnimationFrame(()=>{frame=0;layout()})};
+canvas.onlostpointercapture=()=>drag=null;
+$('reset').onclick=()=>{stop();$('area').selectedIndex=2;$('ratio').value=50;center()};
+$('ratio').oninput=()=>{stop();update()};$('area').onchange=center;window.addEventListener('resize',layout);layout()
+</script></html>
